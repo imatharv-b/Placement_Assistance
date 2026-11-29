@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Generated artefacts - rebuild with `python -m src.pipeline --regenerate`
+data/processed/
+models/*.joblib
+models/*.json
+reports/figures/
+reports/*.csv
+reports/*.json
+
+# Real student data must never be committed
+data/raw/*
+!data/raw/.gitkeep
+data/resumes/*
+!data/resumes/.gitkeep
+!data/resumes/sample_resume.txt

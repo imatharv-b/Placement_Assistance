@@ -1,0 +1,101 @@
+# ---------------------------------------------------------------------------
+# Column mapping: real TPO data  ->  canonical schema
+# ---------------------------------------------------------------------------
+# When the TPO shares the actual placement sheet, put the file in data/raw/
+# and edit ONLY this file. Left side = canonical name used everywhere in the
+# code. Right side = list of possible column names in the incoming file
+# (case-insensitive, spaces/underscores/dots ignored during matching).
+#
+# The loader picks the first alias that exists in the raw file. Anything it
+# cannot find is reported as a warning and filled with NaN, so a partial
+# sheet still runs end to end.
+# ---------------------------------------------------------------------------
+
+source:
+  # Path is relative to the project root. Glob patterns allowed.
+  # Leave `file` blank to fall back to the synthetic dataset.
+  file: "data/raw/synthetic_placements.csv"
+  sheet: 0 # for Excel: sheet name or index
+
+mapping:
+  student_id: [student_id, roll_no, rollnumber, prn, enrollment_no, id, reg_no]
+  student_name: [student_name, name, full_name, candidate_name]
+  branch: [branch, department, dept, stream, discipline]
+  batch_year:
+    [batch_year, batch, graduation_year, passing_year, year_of_passing]
+  gender: [gender, sex]
+
+  cgpa: [cgpa, gpa, aggregate, final_cgpa, current_cgpa, percentage_cgpa]
+  tenth_pct: [tenth_pct, 10th, ssc, x_percentage, tenth_percentage, class_10]
+  twelfth_pct:
+    [
+      twelfth_pct,
+      12th,
+      hsc,
+      xii_percentage,
+      twelfth_percentage,
+      class_12,
+      diploma,
+    ]
+  backlogs: [backlogs, active_backlogs, kt, dead_kt, no_of_backlogs]
+
+  dsa_score:
+    [dsa_score, dsa, dsa_rating, problems_solved, leetcode_solved, coding_score]
+  aptitude_score: [aptitude_score, aptitude, apti, aptitude_marks, quant_score]
+  communication_score:
+    [
+      communication_score,
+      communication,
+      comm_score,
+      soft_skill_score,
+      english_score,
+    ]
+
+  num_projects: [num_projects, projects, project_count, no_of_projects]
+  num_internships:
+    [num_internships, internships, internship_count, no_of_internships]
+  num_certifications:
+    [num_certifications, certification_count, certs, no_of_certifications]
+  skills:
+    [skills, technical_skills, skill_set, technologies, tech_stack, key_skills]
+  project_text:
+    [project_text, project_description, projects_description, project_titles]
+
+  github_url: [github_url, github, git, github_link]
+  linkedin_url: [linkedin_url, linkedin, linkedin_link]
+
+  company: [company, company_name, recruiter, organisation, organization]
+  role: [role, job_role, designation, profile, position, job_title]
+  drive_year: [drive_year, year, placement_year, drive, academic_year]
+  package_lpa: [package_lpa, package, ctc, salary, ctc_lpa, offered_package]
+  drive_type: [drive_type, type, opportunity_type] # Placement / Internship
+
+  rounds_cleared: [rounds_cleared, cleared_rounds, no_of_rounds_cleared]
+  last_round: [last_round, rejected_at, elimination_round, final_round_reached]
+  outcome: [outcome, status, result, selected, placement_status, final_status]
+
+# How raw outcome labels collapse into the canonical three classes.
+# Matching is case-insensitive substring matching, first hit wins.
+outcome_labels:
+  Selected: [selected, placed, offer, hired, cleared, yes, "1", pass, joined]
+  Rejected: [rejected, not selected, unselected, fail, no, "0", eliminated, out]
+  Not Shortlisted:
+    [
+      not shortlisted,
+      shortlist,
+      not eligible,
+      ineligible,
+      did not apply,
+      absent,
+      na,
+    ]
+
+# Canonical round names, in order. Used for round-wise elimination analysis.
+round_order:
+  - Resume Shortlist
+  - Online Assessment
+  - Technical Round 1
+  - Technical Round 2
+  - Managerial Round
+  - HR Round
+  - Offer

@@ -1,0 +1,56 @@
+ANANYA DESHMUKH
+Pune, Maharashtra | ananya.deshmukh@example.com | +91 98765 43210
+github.com/ananyadesh | linkedin.com/in/ananyadesh
+
+CAREER OBJECTIVE
+Final-year Computer Engineering student seeking a software engineering role where I can
+apply my backend and machine learning experience.
+
+EDUCATION
+B.E. Computer Engineering, Pune Institute of Technology, 2022 - 2026
+CGPA: 8.42 / 10
+HSC (Class XII), Maharashtra State Board, 2022 - 81.5%
+SSC (Class X), Maharashtra State Board, 2020 - 92.4%
+
+TECHNICAL SKILLS
+Languages: Python, Java, C++, JavaScript, SQL
+Frameworks: Django, Flask, React, Node.js
+ML/Data: Pandas, NumPy, scikit-learn, TensorFlow, NLP
+Tools: Git, Docker, Postman, AWS
+Core: Data Structures and Algorithms, DBMS, Operating Systems, OOPS, Computer Networks
+
+PROJECTS
+Resume Screening System using NLP
+Built an end-to-end resume parser with spaCy and scikit-learn that extracts skills and
+ranks candidates against job descriptions. Deployed on AWS with a Flask API.
+
+Real-time Chat Application
+Developed a multithreaded chat server in Java with Socket programming and a React frontend.
+Supported 200+ concurrent users with Redis-backed message persistence.
+
+Crop Yield Prediction Dashboard
+Trained regression models on 10 years of agricultural data using Pandas and scikit-learn.
+Visualised predictions in a Streamlit dashboard.
+
+EXPERIENCE
+Software Development Intern, Datalytics Solutions
+Jun 2025 - Aug 2025
+Built REST APIs in Django for an internal analytics product. Reduced query latency by 40%
+through PostgreSQL indexing and Redis caching.
+
+Machine Learning Intern, NeuralEdge Labs
+Dec 2024 - Feb 2025
+Implemented a text classification pipeline using TensorFlow and NLP preprocessing.
+
+CERTIFICATIONS
+AWS Certified Cloud Practitioner - Amazon Web Services, 2025
+Machine Learning Specialization - Coursera, 2024
+NPTEL Data Structures and Algorithms - Elite certificate, 2024
+
+ACHIEVEMENTS
+Solved 480+ problems on LeetCode; Codeforces rating 1520
+Winner, Smart India Hackathon internal round 2024
+Secretary, Computer Society of India student chapter
+
+PUBLICATIONS
+"A Comparative Study of Resume Parsing Techniques", International Conference on Computing, 2025
